@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Monster Onsite Prep</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow study column. Home = two sessions of modules; a module opens into Read / Cards / Quiz. */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --sunk:#e9ecf5; --ink:#282e3e; --muted:#586380; --line:#d9dde8;
+  --accent:#4255ff; --accent-ink:#ffffff; --accent-soft:#e6e9ff; --good:#12996b;
+  --warn:#a85a00; --warn-soft:#fbe9cf; --bad:#b3261e; --bad-soft:#f9dedc; --tintS:85%; --tintL:91%; --inkL:30%;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0a092d; --surface:#2e3856; --sunk:#1a1d45; --ink:#f6f7fb; --muted:#b4bcd4; --line:#434e75;
+  --accent:#a8b1ff; --accent-ink:#0a092d; --accent-soft:#30366f; --good:#59e8b5;
+  --warn:#f0b35c; --warn-soft:#3a2b12; --bad:#f2928b; --bad-soft:#3d1b19; --tintS:45%; --tintL:21%; --inkL:78%; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0a092d; --surface:#2e3856; --sunk:#1a1d45; --ink:#f6f7fb; --muted:#b4bcd4; --line:#434e75;
+  --accent:#a8b1ff; --accent-ink:#0a092d; --accent-soft:#30366f; --good:#59e8b5;
+  --warn:#f0b35c; --warn-soft:#3a2b12; --bad:#f2928b; --bad-soft:#3d1b19; --tintS:45%; --tintL:21%; --inkL:78%; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:1.7rem} h2{font-size:1.15rem} h3{font-size:1rem}
+p{margin:0}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top{display:flex;flex-direction:column;gap:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:600}
+.bar{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:.92rem}
+.facts div{min-width:0}
+.facts span{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.session{display:flex;flex-direction:column;gap:8px}
+.session-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.session-head small{color:var(--muted);font-variant-numeric:tabular-nums}
+.mod{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
+.mod:hover{border-color:var(--accent)}
+.mod .t{font-weight:600;min-width:0}
+.mod .d{color:var(--muted);font-size:.85rem;grid-column:1}
+.mod .r{grid-row:1 / span 2;grid-column:2;text-align:right;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:600;background:var(--sunk);color:var(--muted)}
+.pill.done{background:var(--accent-soft);color:var(--accent)}
+.pill.part{background:var(--warn-soft);color:var(--warn)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.again{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.btn.ghost{background:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.spread{justify-content:space-between}
+.tabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:11px;width:max-content;max-width:100%}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink)}
+.read{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:65ch}
+.read ul,.read ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.read .say{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-weight:500}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:260px;padding:24px 20px;display:flex;flex-direction:column;gap:16px;justify-content:center;cursor:pointer;text-align:left;width:100%;color:inherit}
+.card .front{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.2;text-wrap:balance}
+.card .back{font-size:1.05rem;border-top:1px solid var(--line);padding-top:14px}
+.card .hint{color:var(--muted);font-size:.85rem}
+.meta{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--accent-soft);border-color:var(--accent)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.stack{display:flex;flex-direction:column;gap:6px}
+.box{display:grid;grid-template-columns:2.2em 1fr;gap:2px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;color:inherit}
+.box .n{font-family:var(--display);font-weight:700;color:var(--accent);grid-row:1 / span 2}
+.box .nm{font-weight:600}
+.box .ds{font-size:.9rem;color:var(--muted);grid-column:2}
+.box.top{background:var(--accent-soft);border-color:transparent}
+.box.hide .nm,.box.hide .ds{visibility:hidden}
+.done-msg{background:var(--accent-soft);color:var(--ink);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+/* colour: each module has a hue; tints follow the theme */
+.hue{--tint:hsl(var(--h) var(--tintS) var(--tintL));--strong:hsl(var(--h) 70% var(--inkL))}
+.hero{background:linear-gradient(120deg,hsl(150 var(--tintS) var(--tintL)),hsl(200 var(--tintS) var(--tintL)) 50%,hsl(35 var(--tintS) var(--tintL)));border-radius:18px;padding:20px;gap:10px}
+.hero h1{font-size:2rem}
+.bar{height:12px;background:var(--surface)}
+.bar i{background:linear-gradient(90deg,hsl(150 60% 45%),hsl(195 75% 45%),hsl(265 65% 58%))}
+.mod{grid-template-columns:auto 1fr auto;padding:14px;border-radius:14px}
+.mod:hover{border-color:var(--strong)}
+.mod .e{grid-row:1 / span 2;grid-column:1;font-size:1.8rem;width:3rem;height:3rem;display:grid;place-items:center;background:var(--tint);border-radius:14px}
+.mod .t{grid-column:2;font-size:1.05rem}
+.mod .d{grid-column:2}
+.mod .r{grid-column:3}
+.mhead{display:flex;gap:14px;align-items:center}
+.mhead .e{font-size:2.2rem;width:3.6rem;height:3.6rem;flex:none;display:grid;place-items:center;background:var(--tint);border-radius:16px}
+.card.hue{background:var(--tint);border-color:transparent;align-items:flex-start}
+.card .pic{font-size:3.6rem;line-height:1}
+.card.hue .front{color:var(--strong);font-size:1.6rem}
+.card.hue .back{background:var(--surface);border:0;border-radius:12px;padding:16px;font-size:1.12rem;width:100%;box-sizing:border-box}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fig p{color:var(--muted);font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.step{background:var(--tint);color:var(--strong);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;flex:1 1 104px;min-width:0;font-size:.88rem;font-weight:600;line-height:1.25}
+.step b{font-size:2rem;font-weight:400;line-height:1}
+.arr{align-self:center;color:var(--muted);font-size:1.3rem;font-weight:700}
+.box.hue{background:var(--tint);border-color:transparent}
+.box .n{font-size:1.6rem;align-self:center}
+.box.hue .nm{color:var(--strong)}
+.box.hue .ds{color:var(--ink)}
+.party{font-size:3rem;line-height:1;display:inline-block;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1)}}
+/* study-app look: indigo banner, white flip cards, round answer buttons */
+.hero{background:var(--accent);color:var(--accent-ink)}
+.hero .eyebrow,.hero .stats,.hero .stats b{color:inherit}
+.hero .bar{background:color-mix(in srgb,var(--accent-ink) 25%,transparent)}
+.hero .bar i{background:var(--accent-ink)}
+.bar i{background:var(--accent)}
+.btn{border-radius:99px}
+.pill.done{background:transparent;color:var(--good);border:1px solid var(--good)}
+.count{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums}
+.count .l{color:var(--warn)} .count .k{color:var(--good)} .count .m{color:var(--muted)}
+.card.qz{background:var(--surface);border:0;box-shadow:0 6px 22px rgba(20,24,60,.16);border-radius:20px;min-height:340px;align-items:center;justify-content:center;text-align:center;position:relative;padding:52px 24px 36px;box-sizing:border-box}
+.card.qz .side{position:absolute;top:16px;left:20px;right:20px;text-align:left;font-size:.82rem;color:var(--muted);font-weight:600}
+.card.qz .pic{font-size:4rem}
+.card.qz .front{font-size:1.9rem;color:var(--ink)}
+.card.qz .back{border:0;padding:0;font-size:1.3rem;line-height:1.45;max-width:34ch}
+.card.qz.flipped{animation:flip .3s ease-out}
+@keyframes flip{from{transform:rotateX(-80deg);opacity:.3}to{transform:none;opacity:1}}
+.row.center{justify-content:center;gap:22px}
+.rnd{width:60px;height:60px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:1.5rem;font-weight:700;cursor:pointer}
+.rnd.miss{color:var(--warn)} .rnd.miss:hover{border-color:var(--warn)}
+.rnd.got{color:var(--good)} .rnd.got:hover{border-color:var(--good)}
+.keys{text-align:center}
+/* phone: answer buttons stay at the bottom of the screen, bigger targets, one-column tiles */
+.actions{position:sticky;bottom:0;background:var(--bg);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){
+  h1{font-size:1.4rem} .hero h1{font-size:1.55rem} .hero{padding:16px}
+  .tabs{width:100%;box-sizing:border-box} .tabs button{flex:1;padding:11px 6px}
+  .card.qz{min-height:50vh;padding:48px 18px 28px} .card.qz .front{font-size:1.6rem} .card.qz .back{font-size:1.18rem}
+  .rnd{width:70px;height:70px;font-size:1.8rem}
+  .mod{grid-template-columns:auto 1fr} .mod .e{grid-row:1 / span 3}
+  .mod .r{grid-column:2;grid-row:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+  .mhead .e{width:3rem;height:3rem;font-size:1.8rem}
+  .step{flex-basis:40%} .arr{display:none} .opt{padding:14px} .keys{display:none}
+  .read{padding:16px}
+}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none} .party{animation:none} .card.qz.flipped{animation:none} }
+</style>
+
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ---------- content ----------
+var M = [
+{id:"people", s:0, min:5, title:"The five people and the day", desc:"Names, titles, what each one cares about, where to go.", quiz:false,
+ read:"<p>It is <b>two 45-minute panels</b>, not one long sitting. Five people in total.</p><ul><li><b>3:00 to 3:45, Panel 1:</b> J. Strait, E. Parsons, M. Gram. They test whether you can build it and whether they can work with you.</li><li><b>4:00 to 4:45, Panel 2:</b> M. Colella and J. Gestine. They test vision, judgment, fit and pay.</li></ul><p>Say each name out loud twice. Using a name in the room makes people like you.</p>",
+ cards:[
+ ["Who is the hiring manager?","M. Colella, Senior Director, AI Innovation. You met him on Nov 18 and he liked you. He is in Panel 2."],
+ ["J. Strait","Sr VP, IT Global Infrastructure. Panel 1. Cares about Azure, network, identity, security and cost. The traditional architecture team sits under him."],
+ ["E. Parsons","VP, Software Engineering. Panel 1. Cares about code quality, CI/CD, APIs and how you work with his developers."],
+ ["M. Gram","Sr Director, Data Analytics. Panel 1. Cares about Fabric, Power BI, data quality and who can see which numbers."],
+ ["J. Gestine","Sr VP, Application Development, Data and Analytics. Panel 2. Likely Colella's boss. Owns the SAP, Salesforce and Workday apps and the data teams."],
+ ["What do you say at the Security Desk?","Ring the bell. 'I'm here for an interview with M. Colella, Senior Director AI Innovation.' Show photo ID."],
+ ["Address and parking","1 Monster Way, Corona, CA 92879. Enter by the main gate. Park in a visitor spot. More visitor parking is across the street at HQ2."],
+ ["When do you leave home?","Leave Murrieta by 1:45 PM. Be parked by 2:40. The interview starts at 3:00."],
+ ["What do you bring?","Photo ID, six printed resumes, a notebook and a pen."],
+ ["Who is the recruiter?","N. Parhar. Call her if you are late or lost. Her number is in the invitation email."],
+ ["What are the office days?","In the office Tuesday to Thursday in Corona. Remote Monday and Friday. You already said this works."],
+ ["How long is each panel, and is there a break?","45 minutes each. A 15-minute break from 3:45 to 4:00. Use it for water and one look at your notebook."]
+ ]},
+{id:"job", s:0, min:5, title:"The job and your pitch", desc:"What they are hiring for, in their words, and your first 45 seconds.", quiz:false,
+ read:"<p><b>The job in three sentences.</b> Thousands of Monster people use and build AI, each team in its own way. Colella wants one governed layer that every agent goes through. You design it, build the first pieces, and review what the other three AI hires build on it.</p><p class='say'>I'm a solutions architect with about ten years in Microsoft infrastructure and identity. Over the last year and a half, AI and agent building became a big part of my work. I build automation with real controls: each tool has limited access, a person approves anything that changes data, and nothing ships without tests. That is this job at a bigger scale: one governed base that everyone builds on.</p><p><b>Your method for any 'how would you do it' question:</b></p><ol><li>Ask: who uses it, and what data does it touch?</li><li>Identity: the agent gets its own identity with the least access.</li><li>Path: it reaches data and tools only through the gateway.</li><li>Control: a person approves anything that writes or sends. Everything is logged.</li><li>Proof: test before release, measure quality and cost after.</li></ol>",
+ cards:[
+ ["What is the job, in one sentence?","Build the one governed layer that every AI agent in the company goes through, and lead the design for the AI team."],
+ ["What is Colella's main worry?","Thousands of people use and build AI across the company, each in their own way, and things leak. Their numbers go to the board and into public filings."],
+ ["Is this a model-training job?","No. It is connecting agents to company systems and data safely."],
+ ["What are the four roles he is hiring?","AI Architect (you, his first priority), AI Engineer, AI Data Engineer, Sr AI Solutions Engineer. The architect leads design for the other three."],
+ ["Step 1 of your method","Ask one question first: 'Who uses it, and what data does it touch?'"],
+ ["Step 2 of your method","Identity. 'Who is the agent acting as? It gets its own identity with the least access.'"],
+ ["Step 3 of your method","Path. 'It reaches data and tools only through the gateway, never directly.'"],
+ ["Step 4 of your method","Control. 'A person approves anything that writes, sends or deletes. Everything is logged.'"],
+ ["Step 5 of your method","Proof. 'I test it on real questions before release, and I measure quality and cost after.'"],
+ ["Why Monster? Why leave Nerdio?","'I've had a good run at Nerdio. I'm looking to grow, and I want to do AI architecture full time. Building one governed AI layer for thousands of users, on Fabric and SAP, is what got my attention.' Then stop."],
+ ["What do you say when you do not know something?","'I haven't used that in production. Here is what I know about it, and here is how I would learn it.' One sentence, then bridge to identity or security."],
+ ["What is their stack?","Microsoft first: Azure, Entra, Fabric, Copilot, Copilot Studio, Foundry. Plus SAP, Salesforce and Workday. Models from OpenAI and Anthropic."]
+ ]},
+{id:"board", s:0, min:15, title:"The whiteboard: seven boxes", desc:"The one drawing that answers half their questions. Learn it cold.", quiz:true, board:true,
+ read:"<p>Ask for the whiteboard in Panel 1. Draw seven boxes from the bottom up. Each later answer can point back to a box.</p><p class='say'>The model changes every six months. The identity, the gateway and the logs stay.</p><p>On top sits the <b>golden path</b>: a ready template so a team launches a governed agent in a day. People go around governance when it is slow, so make the safe way the fast way.</p>",
+ cards:[
+ ["Box 1: Identity","Every agent has its own identity with the least access. Acting for a person, it carries that person's permissions. Microsoft piece: Entra ID."],
+ ["Box 2: Data","Data stays in one governed place with row and column rules and labels. Agents read through it, not around it. Microsoft piece: Fabric, OneLake, Purview."],
+ ["Box 3: Tool gateway and registry","One front door for every tool an agent can call. Only approved, versioned tools with an owner are listed. Microsoft piece: API Management and API Center."],
+ ["Box 4: Model gateway","One door to all models. It routes by cost and sensitivity, caps tokens and caches. Microsoft piece: API Management in front of Foundry, Azure OpenAI and Claude."],
+ ["Box 5: Guardrails","Filters for prompt injection and for data leaving, plus a person approving risky actions. Microsoft piece: AI Content Safety and Purview DLP."],
+ ["Box 6: Monitoring and tests","Every agent is logged and scored. A change that makes answers worse is blocked. Cost is tracked per agent. Microsoft piece: Application Insights and Log Analytics."],
+ ["Box 7: Inventory","One list of every agent in the company, its owner and what it can touch. Microsoft piece: Agent 365."],
+ ["The golden path","A ready template with sign-in, logging and tests already done, so a team launches a governed agent in a day."],
+ ["Leak: Copilot shows a user an old overshared folder","Fix: clean up permissions and label the data before rollout. Copilot shows whatever the user can already open."],
+ ["Leak: a tool runs with one powerful shared key","Fix: an identity per agent, least access, and keys kept in Key Vault."],
+ ["Leak: a document tells the agent to send data out","Fix: input filters, a short list of allowed tools, and approval before anything is sent. This attack is called prompt injection."],
+ ["Leak: someone builds an agent nobody knows about","Fix: the inventory, plus a rule that only registered tools can be called. This is called a shadow agent."],
+ ["Leak: staff paste company data into a public AI tool","Fix: DLP rules, and an approved tool that is easier to use than the public one."]
+ ]},
+{id:"acro", s:0, min:20, title:"The big acronyms", desc:"The letters you will hear in the room. Quiz yourself until none surprise you.", quiz:true,
+ read:"<p>You do not need to explain these in depth. You need to never look lost when one is said. For each one, know what the letters stand for and one plain sentence.</p>",
+ cards:[
+ ["LLM","Large Language Model. The AI model that reads and writes text, such as GPT or Claude."],
+ ["GenAI","Generative AI. AI that creates text, images or code, as opposed to AI that only predicts a number."],
+ ["RAG","Retrieval-Augmented Generation. The agent looks up company documents first, then answers from them."],
+ ["MCP","Model Context Protocol. A standard plug between agents and tools. Build a tool once and any agent can use it."],
+ ["A2A","Agent-to-Agent. A standard way for one agent to hand work to another agent."],
+ ["API","Application Programming Interface. The door one program uses to talk to another."],
+ ["REST","The most common style of web API. Plain web requests such as GET and POST."],
+ ["HITL","Human in the loop. A person approves before the agent acts."],
+ ["OBO","On-behalf-of. The agent acts with the signed-in user's token, so it sees only what that user can see."],
+ ["OAuth","The standard for giving an app limited access without sharing a password."],
+ ["RBAC","Role-Based Access Control. Access is given by role, such as Reader or Contributor."],
+ ["RLS","Row-Level Security. Each person sees only the rows of data they are allowed to see."],
+ ["DLP","Data Loss Prevention. Rules that block sensitive data from leaving the company."],
+ ["PII","Personally Identifiable Information. Names, addresses, ID numbers. Must be protected."],
+ ["SOX","Sarbanes-Oxley. The US law on controls over financial reporting for public companies. It is why Monster cares about governed numbers."],
+ ["SOC 2","An audit report that shows a company's security controls work over time."],
+ ["NIST AI RMF","The US AI Risk Management Framework. Four functions: Govern, Map, Measure, Manage."],
+ ["ISO 42001","The international management standard for AI. Like ISO 27001, but for AI."],
+ ["OWASP","The group that publishes top-ten security risk lists. There is a Top 10 for LLM applications."],
+ ["APIM","Azure API Management. The gateway in front of APIs, tools and models."],
+ ["PTU","Provisioned Throughput Unit. Reserved Azure OpenAI capacity at a fixed price."],
+ ["TPM","Tokens per minute. The rate limit on a model deployment."],
+ ["IaC","Infrastructure as Code. Cloud resources defined in files, such as Terraform, and deployed by a pipeline."],
+ ["CI/CD","Continuous Integration and Continuous Delivery. Automated build, test and release."],
+ ["ADR","Architecture Decision Record. A short note of what was decided and why."],
+ ["CoE","Center of Excellence. The central expert team other departments come to. Colella runs the AI one."],
+ ["LLMOps","Running AI in production with tests, monitoring and versioning. DevOps for language models."],
+ ["KQL","Kusto Query Language. The query language for Log Analytics. You use it daily."],
+ ["ERP, CRM, HRIS","ERP is the finance and supply system (SAP). CRM is the customer system (Salesforce). HRIS is the HR system (Workday)."],
+ ["BTP","SAP Business Technology Platform. SAP's cloud platform for integration and extensions."],
+ ["ETL","Extract, Transform, Load. Moving data from source systems into the data platform."],
+ ["BI","Business Intelligence. Reports and dashboards, at Monster mostly Power BI."],
+ ["SLM","Small Language Model. A cheaper, faster model for simple tasks."],
+ ["GPU","Graphics Processing Unit. The chip models run on. You only need it if you host models yourself."],
+ ["PoC and MVP","Proof of Concept shows an idea works. Minimum Viable Product is the first version real users can use."],
+ ["TCO and ROI","Total Cost of Ownership is everything a solution costs to run. Return on Investment is what it gives back."]
+ ]},
+{id:"agents", s:1, min:15, title:"Agent words", desc:"How agents work, in plain words.", quiz:true,
+ read:"<p>An <b>agent</b> is a model that can use tools and take steps toward a goal. A chatbot answers. An agent acts.</p><p>The model never runs anything itself. It <i>asks</i> to call a tool. Your code decides whether to run it. That gap is where all your controls live.</p>",
+ cards:[
+ ["Agent","A model that can call tools and take several steps toward a goal, not only answer a question."],
+ ["Token","A piece of a word. Models read and write tokens, and you pay per token in and out."],
+ ["Context window","How much text the model can hold in mind at once. Everything outside it is forgotten."],
+ ["Prompt and system prompt","The prompt is what you send. The system prompt is the standing rules the agent follows on every turn."],
+ ["Hallucination","A confident answer that is wrong. The fix is to ground the model in real data and show sources."],
+ ["Grounding","Making the model answer from documents you supply, not from memory."],
+ ["Tool calling (function calling)","The model asks to run a named function with inputs. Your code runs it and returns the result."],
+ ["MCP server and MCP client","The server is the tool side: it lists tools and runs them. The client is the agent side that calls them."],
+ ["Orchestrator-worker","One coordinator agent splits the job and hands pieces to specialist agents."],
+ ["Multi-agent: when to use it","Only when one agent with good tools is not enough. More agents means more cost and more to go wrong."],
+ ["Agent memory","What an agent keeps between steps (short term) or between sessions (long term)."],
+ ["Structured output","The model must answer in a fixed format, such as JSON, so other programs can read it."],
+ ["Guardrails","Filters and rules on what goes into the model and what comes out."],
+ ["Temperature","How random the model's answers are. Low for facts and consistency, higher for ideas."],
+ ["Fine-tuning","Retraining a model on your own examples. Rarely needed. Try RAG first."],
+ ["Semantic Kernel and LangChain","Code frameworks that wire models, tools and memory together. Semantic Kernel is Microsoft's."],
+ ["Copilot Studio","Microsoft's low-code agent builder for business teams."],
+ ["Microsoft Foundry","Microsoft's pro platform for building and hosting agents and models. It used to be called Azure AI Studio."]
+ ]},
+{id:"rag", s:1, min:10, title:"Retrieval words", desc:"How an agent finds the right company information. Colella named chunking and agentic RAG.", quiz:true,
+ read:"<p>RAG in one line: <b>search first, then answer from what was found.</b> It stays current, it respects permissions, and it can show its source.</p><p>If asked 'RAG or fine-tuning?': RAG almost always. Fine-tuning is for tone or a narrow repeated task.</p>",
+ cards:[
+ ["RAG","Retrieval-Augmented Generation. Search company documents first, then answer from what was found."],
+ ["Agentic RAG","The agent decides what to search, checks the result, and searches again if it is weak. It can use several sources."],
+ ["Chunking","Cutting documents into pieces for search. Too big and the answer gets lost. Too small and the meaning is cut."],
+ ["Embedding","Text turned into a list of numbers, so that text with similar meaning sits close together."],
+ ["Vector search","Finding text by meaning, using embeddings, not by exact words."],
+ ["Hybrid search","Meaning search plus keyword search together. Usually the best results."],
+ ["Reranking","A second pass that puts the most relevant results on top before the model reads them."],
+ ["Vector database","A store built for embeddings. In Azure the usual choice is Azure AI Search."],
+ ["Citation","The answer shows which document it came from, so a person can check it."],
+ ["RAG or fine-tuning?","RAG almost always: it stays current and respects permissions. Fine-tuning is for tone or one narrow repeated task."],
+ ["Why can RAG leak data?","If the search index ignores permissions, a user gets answers from documents they should not see. The index must trim results by the user's access."]
+ ]},
+{id:"sec", s:1, min:20, title:"Security and identity", desc:"Your strongest ground. J. Strait and the posting both go here.", quiz:true,
+ read:"<p>This is where you are stronger than most AI people. Slow down and be exact.</p><p><b>Three risks to name from the OWASP list:</b> prompt injection, sensitive data disclosure, excessive agency.</p><p class='say'>Three layers: it can only reach approved tools, it has the least access, and a person approves anything that writes or sends.</p>",
+ cards:[
+ ["Prompt injection","Hidden text in a document, email or web page tells the agent to do something bad."],
+ ["Tool poisoning","A bad tool pretends to be a good one, or its description carries hidden instructions for the agent."],
+ ["Data exfiltration","Data leaving the company without permission."],
+ ["Excessive agency","An agent with more power than its task needs. The fix is least privilege and approvals."],
+ ["Sensitive data disclosure","The agent reveals something the user should not see, such as salaries."],
+ ["Red-team testing","Attacking your own agent on purpose, before someone else does."],
+ ["Least privilege","Give only the access the task needs, and nothing more."],
+ ["Managed identity","An Azure identity for a service with no stored password or key."],
+ ["Service principal","An application's identity in Entra. It is how an app signs in."],
+ ["Delegated access","The agent acts as the signed-in user and carries that user's permissions."],
+ ["Application access","The agent acts as itself, with its own permissions. More powerful, so use it carefully."],
+ ["Conditional Access","Entra rules on who can sign in, from where, and on what device."],
+ ["Private endpoint","A service reached only over the private network, not the public internet."],
+ ["Key Vault","The Azure service that stores secrets, keys and certificates."],
+ ["Purview","Microsoft's service for data labels, DLP and audit, including what AI touches."],
+ ["Sensitivity label","A tag on a file such as Confidential. Rules and AI tools respect it."],
+ ["Prompt Shields","The Azure AI Content Safety filter that catches prompt injection attempts."],
+ ["Entra Agent ID","An Entra identity made for an AI agent, so each agent can be governed like a user."],
+ ["Shadow AI","AI tools and agents that people use or build without approval."],
+ ["How do you stop an agent doing something harmful?","Three layers: it can only reach approved tools, it has the least access, and a person approves anything that writes or sends."]
+ ]},
+{id:"data", s:1, min:10, title:"Data and Fabric", desc:"M. Gram's world. Know the words; do not claim depth.", quiz:true,
+ read:"<p>Your honest line: <b>'I have not run Fabric in production. I know the model: one lake, bronze, silver and gold layers, semantic models on top. You own that. My job is making sure agents respect it.'</b></p><p>The safe rule for any number question: an agent reads the approved semantic model, shows its source, and a person signs off anything that goes into a filing.</p>",
+ cards:[
+ ["Microsoft Fabric","Microsoft's data platform. Storage, pipelines, warehouse and Power BI in one product."],
+ ["OneLake","Fabric's single storage lake. One copy of the data for the whole company."],
+ ["Lakehouse","A data lake that can also be queried like a database."],
+ ["Medallion architecture","Three layers of data: bronze is raw, silver is cleaned, gold is business-ready."],
+ ["Semantic model","The agreed definitions of the numbers behind Power BI. 'Revenue' means one thing."],
+ ["Fabric data agent","An agent that answers questions from Fabric data. It can be offered to other agents as a tool."],
+ ["Data lineage","The record of where a number came from and what changed it on the way."],
+ ["Data pipeline","The automated job that moves and cleans data from source systems into the platform."],
+ ["Power BI","Microsoft's reporting and dashboard tool. It sits on top of Fabric."],
+ ["How do you stop an agent giving the board a wrong number?","It reads only the approved semantic model, shows the source and date, and a person signs off anything for a filing. An agent can draft a number. It does not publish one."],
+ ["Time-series forecasting","Using past values to predict the next ones: trend, season and events such as promotions. You test it by holding back recent months and checking the error."]
+ ]},
+{id:"integ", s:1, min:10, title:"Integration and vendors", desc:"J. Gestine's world: how agents reach SAP, Salesforce and Workday.", quiz:true,
+ read:"<p>Your honest line: <b>'I work at the API level. I have not run MuleSoft, Workato or SAP BTP in production. Those platforms wrap the same APIs, and I would learn them from their API and permission model.'</b></p><p>Build or buy? Buy when the vendor's agent lives inside its own system. Build when the work crosses systems. Either way it goes through the gateway.</p>",
+ cards:[
+ ["GraphQL","An API style where the caller asks for exactly the fields it wants, in one request."],
+ ["Webhook","A system calls your address when something happens, so you do not have to keep asking."],
+ ["Event-driven","Systems publish events such as 'order created', and other systems react to them."],
+ ["Integration platform","A product that connects business systems with ready-made connectors and flows."],
+ ["MuleSoft and Workato","Two integration platforms. MuleSoft is owned by Salesforce."],
+ ["Power Automate","Microsoft's low-code tool for automated flows between apps."],
+ ["Agentforce","Salesforce's own AI agents, inside Salesforce."],
+ ["Joule","SAP's own AI assistant, inside SAP."],
+ ["Microsoft 365 Copilot","The assistant inside Word, Excel, Outlook and Teams. It sees whatever the user can already see."],
+ ["Build or buy?","Buy when the vendor's agent lives inside its own system, such as Joule in SAP. Build when the work crosses systems. Either way it goes through our gateway."],
+ ["Copilot Studio or Foundry?","Copilot Studio for business teams and simple agents. Foundry when it needs code or tight control. Both use the same tools and identity."],
+ ["API contract","The written agreement of what an API accepts and returns, so both sides can change safely."]
+ ]},
+{id:"gov", s:1, min:10, title:"Governance and cost", desc:"What makes the layer 'governed', and how you keep the bill down.", quiz:true,
+ read:"<p>Your bridge: you prepared the evidence for <b>ISO and CMMC Level 2 audits</b>, and both passed. AI governance is the same discipline: a control, an owner, and proof.</p><p class='say'>The registry, the logs and the test results are the evidence.</p>",
+ cards:[
+ ["AI governance","The rules for who may build what with AI, on which data, and the proof that the rules are followed."],
+ ["AI Steering Committee","The group that approves new AI use cases. The architect leads the architecture review for it."],
+ ["EU AI Act","The European law that sets AI rules by risk level. It matters because of the London finance team."],
+ ["NIST AI RMF: the four functions","Govern, Map, Measure, Manage."],
+ ["Evaluation","A fixed set of test questions run on every change, scored for quality, safety and correct tool use."],
+ ["Regression test","A test that checks a change did not break something that worked before."],
+ ["Observability","Logs, traces and metrics that let you see what an agent did and why."],
+ ["AI gateway","One door to all models that handles sign-in, limits, logging and routing."],
+ ["Model routing","Sending simple work to a cheap model and hard work to a strong one."],
+ ["Prompt caching","Reusing the unchanged start of a prompt at a lower price."],
+ ["Semantic caching","A question that was already answered is served from the saved answer, with no model call."],
+ ["How do you control cost?","Token limits per team at the gateway, small models by default, caching, and a cost report per agent."],
+ ["How do you prove to an auditor it is governed?","The registry shows what exists, the logs show what happened, and the test results show it was checked."]
+ ]},
+{id:"p1", s:1, min:20, title:"Panel 1: likely questions", desc:"Infrastructure, software and data. Say each answer out loud before you flip.", quiz:false,
+ read:"<p>Say the answer <b>out loud</b> before you flip the card. Answer in the first sentence, give one example, then stop.</p><p>These three want to know: can he build it, and will he respect what we already run?</p>",
+ cards:[
+ ["Strait: Where does this run, and how is it secured on our network?","In Azure, in your landing zone. Private endpoints so nothing is on the public internet, managed identities so there are no stored passwords, secrets in Key Vault, Conditional Access on who can reach it."],
+ ["Strait: How does an agent get its identity?","Each agent is registered in Entra with its own identity. For its own work it uses a managed identity. Acting for a user, it carries that user's token, so it never sees more than that person can."],
+ ["Strait: How do you stop it running up a bill?","Token limits per team at the gateway, small models by default, caching, and a cost report per agent. Reserved capacity only once usage is steady."],
+ ["Strait: How does this fit with my architecture team?","'I follow your standards for network, identity and naming. I add the AI patterns on top and bring them to your review. I do not build a second architecture.'"],
+ ["Strait: Do you use infrastructure as code?","Yes. Terraform for the gateway, identities and monitoring, through Azure DevOps pipelines. Story: bringing a hand-built environment under Terraform in small steps."],
+ ["Strait: What happens when the model service is down?","The gateway fails over to a second region or a second model. If neither works, the agent says it cannot answer. It never guesses."],
+ ["Parsons: How would you build an MCP server?","A small service that lists its tools, each with a name, a clear description and defined inputs. The agent picks one, my code runs it. I keep each tool narrow: 'get order status', not 'run any query'."],
+ ["Parsons: How do you test something that answers differently each time?","A fixed set of real questions with expected results, run on every change. I score the answer, safety and whether it called the right tool. A drop blocks the release. My own suite is about 80 saved cases."],
+ ["Parsons: How do you version prompts?","Prompts are data, not code. Every change is saved with a hash, each output is stamped with the version that made it, and any version can be restored."],
+ ["Parsons: What languages do you write?","Python daily, plus PowerShell. 'I design, write the rules, review and test. AI coding agents write much of the code, and I read every change.' Do not claim TypeScript or C# depth."],
+ ["Parsons: How would you work with my developers?","'With templates and an early review, not a gate at the end. I give them a starter repo with sign-in, logging and tests already done. Then review is quick.'"],
+ ["Parsons: LangChain or Semantic Kernel?","'My systems call the model and tools directly, which keeps them simple. In a Microsoft shop I would standardise on Semantic Kernel or the Foundry agent service, so the team has one way.'"],
+ ["Gram: How does an agent get to Fabric data safely?","Through a Fabric data agent or a governed API, listed as a tool in the gateway. It uses the user's identity, so row-level security still applies. It reads the semantic model, the same numbers as the Power BI report."],
+ ["Gram: What about data quality?","'An agent makes bad data louder. I would point it only at gold-layer data your team already trusts, and say so in the answer.'"],
+ ["Gram: Have you worked with Fabric?","'Not in production. I know the model: one lake, bronze, silver and gold, semantic models on top. You own that. My job is making sure agents respect it.'"],
+ ["Anyone: Draw how you would build it.","Go to the whiteboard. Seven boxes from the bottom: identity, data, tool gateway, model gateway, guardrails, monitoring, inventory. Golden path on top."]
+ ]},
+{id:"p2", s:1, min:20, title:"Panel 2: likely questions", desc:"Colella and J. Gestine. Vision, judgment, fit and pay.", quiz:false,
+ read:"<p>Colella talks a lot. Let him. Agree, then add one concrete point. J. Gestine is senior: keep answers about business results and risk, not tools.</p><p>You never answered 'why Monster' last time. It will come again.</p>",
+ cards:[
+ ["Why Monster? Why leave?","'I've had a good run at Nerdio. I'm looking to grow, and I want to do AI architecture full time. Building one governed AI layer for thousands of users, on Fabric and SAP, is what got my attention.' Nothing negative. Stop."],
+ ["What would you do in your first 90 days?","Month 1: list every agent and tool already running, and meet each owner. Month 2: stand up the gateway and registry with two or three real tools. Month 3: one team live on the golden path as the example."],
+ ["Teams already build on their own. How do you bring them in?","'I don't start by blocking. I give them a template that is faster than what they have, with security already done. Then I retire the unsafe paths.'"],
+ ["Move fast, or be governed?","'I say yes to the use case, then put it on the standard path: least access, logging, a person approving risky actions. That is faster than rebuilding it later.' Example: the agent that could reveal salaries."],
+ ["How do you choose which project goes first?","A frequent, well-understood task with a clear owner and a number you can measure. Start small, prove it, then widen."],
+ ["Which model for which job?","A small model for sorting and routing, a large one for reasoning, a private deployment for sensitive data. The gateway makes swapping a setting, not a rebuild."],
+ ["Explain this to our CFO.","'Every AI tool in the company goes through one door. We know what each one costs, what it can touch, and who owns it.'"],
+ ["Have you done this in production?","'I built a Copilot agent for HR benefits questions, and a support platform my team uses daily. My larger systems are code-based. I have not run Copilot Studio or Foundry at this scale. The patterns are the same, and I know the Azure and Entra layer under them in depth.'"],
+ ["Why you over someone with an AI title?","'Most AI people can build an agent. Fewer can secure it. I bring ten years of Azure, identity and audit work, and I have built real agent systems hands-on, so I know what breaks.'"],
+ ["How do you stay current?","'I build with these tools every day, so I meet the changes in my own work. I read the release notes and the Ignite recaps, and I test a new feature before I recommend it.'"],
+ ["How do you handle many requests at once in a fast culture?","'I handle several workstreams and keep each one structured: one list, ranked by urgency, and a clear answer on when each will be done.' Never say octopus."],
+ ["What pay do you expect?","'I'd rather hear your range first. How are you leveling it?' If pressed: 'Going by the posting, $150,000 to $200,000, I'd place myself in the upper half, given the scope.'"],
+ ["When can you start?","'Two to three weeks after an offer.'"],
+ ["What questions do you have for us?","'Which agents are in production today, and which one worries you most?' and 'In six months, what would make you say this was the right hire?'"]
+ ]},
+{id:"same", s:1, min:10, title:"Stay consistent", desc:"What you said on Nov 18, and the five things to fix.", quiz:false,
+ read:"<p>Colella will remember what you told him. Keep the stories the same. Fix the five slips below without drawing attention to them.</p>",
+ cards:[
+ ["Story: the HR agent","You built a Copilot agent that answers HR benefits questions."],
+ ["Story: the salary leak","A colleague's Copilot agent could reveal anyone's salary. You shut it off and rebuilt it with proper access. He liked this one."],
+ ["Story: the support platform","A ticket comes in, it reads the ticket and logs, checks the documentation and drafts a reply. An engineer reviews and sends. You approve each improvement before it applies."],
+ ["Story: the review gate","Other departments build AI tools, and you check them before they deploy, against NIST and CMMC Level 2."],
+ ["Fix: '30 fewer people'","Soften it. 'It let the support team absorb growth without adding headcount.'"],
+ ["Fix: certifications","AZ-305, AZ-140, AZ-104, Security+ and A+. No AWS. Say nothing negative about Microsoft certifications. He praised yours."],
+ ["Fix: dates","Microsoft stack since SAIC in 2015. Microsoft Azure support 2018 to 2020. Nerdio from March 2023."],
+ ["Fix: 'exclusively AI'","'Over the last year and a half, AI became a big part of my work, next to the Azure and identity architecture.'"],
+ ["Words you never say tomorrow","Octopus. SaaS apocalypse. Layoffs. No stability. Anything negative about Nerdio or about Microsoft."],
+ ["What you have NOT done (do not claim it)","Copilot Studio or Foundry at scale, Fabric, SAP or Salesforce in production, MuleSoft, Workato, a formal NIST AI RMF or ISO 42001 program."],
+ ["Your title at Nerdio","Senior Solutions Architect."]
+ ]},
+{id:"room", s:1, min:10, title:"In the room", desc:"If they like you, things work out. This is how.", quiz:false,
+ read:"<p>You are right that being liked matters most at this stage. They already think you can do the job, or you would not be in the building.</p><ul><li>Use their names.</li><li>Be curious about their work. Ask one real question in each panel.</li><li>Short answers. A long answer sounds unsure.</li><li>Say 'I don't know' once, calmly, when it is true. It builds trust.</li></ul>",
+ cards:[
+ ["How long should an answer be?","Answer in the first sentence. One example. Stop. About 30 to 45 seconds."],
+ ["You lose the thread mid-answer. What do you do?","'Let me draw it.' Go to the seven boxes and point."],
+ ["They ask about something you have never used.","'I haven't used that in production. Here is what I know, and here is how I would learn it.' Then bridge to identity or security."],
+ ["Someone disagrees with your design.","'That's a fair point. What have you seen work here?' Listen, then adjust. Do not defend."],
+ ["Colella talks for five minutes.","Let him. Nod. Then add one concrete point that agrees with him."],
+ ["Question for Panel 1","'How do you want agents to reach Fabric and SAP today: through APIs you already have, or is that part of what I would build?'"],
+ ["Second question for Panel 1","'What would make this role easy to work with from your side?'"],
+ ["Question for Panel 2","'Which agents are in production today, and which one worries you most?'"],
+ ["Closing line when you leave","'Thank you for the time. I'd like this job, and I can see what I would build first.' Shake each hand and use each name."],
+ ["They offer you a Monster.","Take it."]
+ ]}
+];
+var BOARD = [
+ ["7","Inventory","One list of every agent, its owner and what it can touch.","📋",300],
+ ["6","Monitoring and tests","Every agent logged and scored. Cost per agent.","📈",265],
+ ["5","Guardrails","Injection and data-leaving filters. Human approval.","🛡️",350],
+ ["4","Model gateway","One door to all models. Routing, limits, caching.","🧠",25],
+ ["3","Tool gateway and registry","One door to every tool. Approved, versioned, owned.","🧰",45],
+ ["2","Data","One governed place. Row and column rules, labels.","🗄️",150],
+ ["1","Identity","An identity per agent. Least access. User's permissions.","🪪",205]
+];
+// picture and colour per module; ic = one picture per card, in card order
+var META = {
+ people:{h:210,em:"🧑‍🤝‍🧑",ic:"🎯 🏗️ 💻 📊 👔 🛎️ 📍 🚗 🎒 📞 🗓️ ⏱️"},
+ job:{h:235,em:"🎯",ic:"🚪 😟 🚫 👥 ❓ 🪪 🛣️ ✋ ✅ 💚 🤷 🧱"},
+ board:{h:265,em:"🧱",ic:"🪪 🗄️ 🧰 🧠 🛡️ 📈 📋 ✨ 📂 🔑 💉 👻 📤"},
+ acro:{h:25,em:"🔤",ic:"🧠 🎨 🔎 🔌 🤝 🚪 🌐 ✋ 🎫 🔐 🎭 📏 🚧 🧍 ⚖️ 📜 🧭 🏅 🕷️ 🚦 🎟️ ⏲️ 📄 🔁 📝 🏛️ ⚙️ 🔍 🏢 ☁️ 🚚 📊 🐣 🎮 🧪 💰"},
+ agents:{h:190,em:"🤖",ic:"🤖 🧩 🪟 💬 🌫️ ⚓ 🔧 🔌 🎼 👯 💾 🧾 🛡️ 🌡️ 🎓 🧵 🧱 🏭"},
+ rag:{h:45,em:"🔎",ic:"🔎 🕵️ ✂️ 🔢 🧲 🔀 🥇 🗃️ 🔗 ⚖️ 💧"},
+ sec:{h:350,em:"🛡️",ic:"💉 ☠️ 📤 🦾 🤫 🥊 🤏 🪪 🤖 🧑‍💼 🏢 🚦 🔒 🔑 🏷️ 🔖 🛡️ 🆔 👻 🧅"},
+ data:{h:225,em:"📊",ic:"🏭 🌊 🏠 🥇 📐 🤖 🧬 🚰 📊 ✍️ 📈"},
+ integ:{h:300,em:"🔗",ic:"🎯 🪝 📣 🧩 🔗 ⚡ ☁️ 💎 📎 🛒 ⚖️ 🤝"},
+ gov:{h:275,em:"⚖️",ic:"📜 🏛️ 🇪🇺 🧭 🧪 🔁 🔭 🚪 🔀 💸 ♻️ 💰 🗂️"},
+ p1:{h:205,em:"🏗️",ic:"🏗️ 🪪 💸 🤝 📄 🔌 🔧 🧪 🏷️ ⌨️ 👩‍💻 🧵 🔐 🧼 🌊 ✏️"},
+ p2:{h:280,em:"🚀",ic:"💚 🗓️ 🧲 🏎️ 🥇 🧠 💼 🏭 ⭐ 📰 📋 💵 🚀 ❓"},
+ same:{h:15,em:"🧷",ic:"🙋 🤫 🎫 🚧 🔧 🏅 📅 🗣️ 🚫 ⛔ 🪪"},
+ room:{h:320,em:"😎",ic:"⏱️ ✏️ 🤷 👂 🙂 ❓ ❓ ❓ 🤝 🥤"}
+};
+// pictures for the Read tab: [title, caption, steps [picture, label], noArrows]
+var DIAG = {
+ people:[
+  ["Panel 1, 3:00 PM","Can he build it, and can we work with him?",[["🏗️","J. Strait<br>Infrastructure"],["💻","E. Parsons<br>Software"],["📊","M. Gram<br>Data"]],true],
+  ["Panel 2, 4:00 PM","Vision, judgment, fit and pay.",[["🎯","M. Colella<br>AI, hiring manager"],["👔","J. Gestine<br>Apps and data"]],true]],
+ job:[
+  ["Monster today","Every team builds its own way, and nobody sees them all.",[["🧑‍💻","Finance builds an agent"],["🧑‍🔬","Supply chain builds one"],["🧑‍💼","HR builds one"],["🙈","No one sees them all"]],true],
+  ["What you build","Every agent goes through one door.",[["🤖","Any agent"],["🚪","One governed layer"],["🗄️","Company data and tools"]]]],
+ agents:[
+  ["How tool calling works","The model only asks. Your code decides and runs.",[["🙋","User asks"],["🧠","Model picks a tool"],["⚙️","Your code runs it"],["📦","Result goes back"],["💬","Model answers"]]],
+  ["What MCP gives you","Build a tool once. Every agent can plug into it.",[["🤖","Copilot Studio, Foundry, Claude"],["🔌","MCP"],["🧰","One tool, built once"]]]],
+ rag:[
+  ["How RAG works","Search first, then answer from what was found.",[["❓","Question"],["🔎","Search company documents"],["✂️","Best chunks"],["🧠","Model reads them"],["💬","Answer with its source"]]]],
+ sec:[
+  ["Your three layers","Say these three every time someone asks about safety.",[["🧰","Approved tools only"],["🤏","Least access"],["✋","A person approves writes"]]],
+  ["Prompt injection","A document carries a hidden order for the agent.",[["📄","Document with hidden text"],["🤖","Agent reads it"],["💉","'Send this file out'"],["🛡️","Filter and approval stop it"]]]],
+ data:[
+  ["How data gets to an agent","The agent reads the same trusted numbers as the report.",[["🥉","Bronze<br>raw"],["🥈","Silver<br>cleaned"],["🥇","Gold<br>business-ready"],["📐","Semantic model"],["📊","Power BI and agents"]]]],
+ integ:[
+  ["How an agent reaches business systems","Never directly. Always through the gateway.",[["🤖","Agent"],["🚪","Gateway"],["🏢","SAP, Salesforce, Workday"]]]],
+ gov:[
+  ["One request through the AI gateway","This is how you control cost and prove governance.",[["📥","Request"],["🪪","Check identity and limits"],["🔀","Cheap model or strong model"],["🧾","Logged with its cost"]]]],
+ p2:[
+  ["Your first 90 days","Three months, three results.",[["🗺️","Month 1<br>List every agent"],["🚪","Month 2<br>Gateway and registry"],["🏁","Month 3<br>One team live"]]]]
+};
+function meta(m){ return META[m.id] || {h:160, em:"📘", ic:""}; }
+function icon(m, i){ var a = meta(m).ic.split(" "); return a[i] || meta(m).em; }
+function figs(m){
+  var d = DIAG[m.id]; if (!d) return "";
+  var hues = [205, 150, 45, 300, 25, 265], h = "";
+  d.forEach(function(f){
+    h += '<div class="fig"><h3>' + f[0] + '</h3><div class="flow">';
+    f[2].forEach(function(s, i){
+      if (i && !f[3]) h += '<span class="arr">&rarr;</span>';
+      h += '<span class="step hue" style="--h:' + hues[i % hues.length] + '"><b>' + s[0] + '</b>' + s[1] + '</span>';
+    });
+    h += '</div><p>' + f[1] + '</p></div>';
+  });
+  return h;
+}
+var SESS = ["Tonight", "Tomorrow"];
+
+// ---------- state ----------
+var KEY = "monsterprep.v1";
+var S = {known:{}, best:{}};
+try { var raw = JSON.parse(localStorage.getItem(KEY) || "{}"); if (raw.known) S.known = raw.known; if (raw.best) S.best = raw.best; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var V = {mod:null, tab:"read", queue:[], flipped:false, quiz:null, hideBoard:false};
+var app = document.getElementById("app");
+
+function kn(m){ return S.known[m.id] || []; }
+function pct(m){ return Math.round(100 * kn(m).length / m.cards.length); }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function byId(id){ for (var i = 0; i < M.length; i++) if (M[i].id === id) return M[i]; return null; }
+
+// ---------- home ----------
+function home(){
+  var total = 0, known = 0, minAll = 0, minDone = 0;
+  M.forEach(function(m){ total += m.cards.length; known += kn(m).length; minAll += m.min; if (kn(m).length === m.cards.length) minDone += m.min; });
+  var h = '<div class="top hero"><span class="eyebrow">AI Architect onsite, Wed Dec 2, 3:00 PM</span><h1>⚡ Monster Onsite Prep</h1>' +
+    '<div class="stats"><span><b>' + known + '</b> of ' + total + ' cards known</span><span><b>' + minDone + '</b> of ' + minAll + ' minutes done</span></div>' +
+    '<div class="bar"><i style="width:' + Math.round(100 * known / total) + '%"></i></div></div>';
+  h += '<div class="facts">' +
+    '<div><span>Where</span>1 Monster Way, Corona. Leave by 1:45 PM.</div>' +
+    '<div><span>Ask for</span>M. Colella, Sr Director, AI Innovation</div>' +
+    '<div><span>3:00 Panel 1</span>J. Strait, E. Parsons, M. Gram</div>' +
+    '<div><span>4:00 Panel 2</span>M. Colella, J. Gestine</div>' +
+    '<div><span>Bring</span>Photo ID, 6 resumes, notebook</div></div>';
+  [0,1].forEach(function(s){
+    var mods = M.filter(function(m){ return m.s === s; });
+    var mins = mods.reduce(function(a,m){ return a + m.min; }, 0);
+    h += '<div class="session"><div class="session-head"><h2>' + SESS[s] + '</h2><small>' + mins + ' minutes, ' + mods.length + ' modules</small></div>';
+    mods.forEach(function(m){
+      var p = pct(m), cls = p === 100 ? "done" : (p > 0 ? "part" : "");
+      var lab = p === 100 ? "Done" : (p > 0 ? p + "%" : "Not started");
+      h += '<button class="mod hue" style="--h:' + meta(m).h + '" data-act="open" data-id="' + m.id + '"><span class="e">' + meta(m).em + '</span><span class="t">' + m.title + '</span><span class="d">' + m.desc + '</span>' +
+        '<span class="r"><span class="pill ' + cls + '">' + lab + '</span><span>' + m.min + ' min, ' + m.cards.length + ' cards</span></span></button>';
+    });
+    h += '</div>';
+  });
+  h += '<div class="row"><button class="btn ghost" data-act="reset">Reset all progress</button></div>';
+  app.innerHTML = h;
+}
+
+// ---------- module ----------
+function openMod(id){
+  var m = byId(id); V.mod = m; V.tab = kn(m).length ? "cards" : "read"; startCards(); V.quiz = null; V.hideBoard = false; render();
+  window.scrollTo(0, 0);
+}
+function startCards(){
+  var m = V.mod, k = kn(m), q = [];
+  for (var i = 0; i < m.cards.length; i++) if (k.indexOf(i) < 0) q.push(i);
+  if (!q.length) { q = []; for (var j = 0; j < m.cards.length; j++) q.push(j); V.review = true; } else V.review = false;
+  V.queue = q; V.flipped = false;
+}
+function render(){
+  if (!V.mod) return home();
+  var m = V.mod;
+  var h = '<div class="row spread"><button class="btn ghost" data-act="home">&larr; All modules</button><span class="meta">' + kn(m).length + ' of ' + m.cards.length + ' known</span></div>' +
+    '<div class="mhead hue" style="--h:' + meta(m).h + '"><span class="e">' + meta(m).em + '</span><div class="top"><span class="eyebrow">' + SESS[m.s] + ', ' + m.min + ' minutes</span><h1>' + m.title + '</h1></div></div>' +
+    '<div class="tabs" role="tablist">' + tabBtn("read","Read") + tabBtn("cards","Cards") + (m.quiz ? tabBtn("quiz","Quiz") : "") + '</div>';
+  if (V.tab === "read") h += readView(m);
+  else if (V.tab === "cards") h += cardView(m);
+  else h += quizView(m);
+  app.innerHTML = h;
+}
+function tabBtn(id, label){ return '<button role="tab" data-act="tab" data-id="' + id + '" aria-selected="' + (V.tab === id) + '">' + label + '</button>'; }
+
+function readView(m){
+  var h = '<div class="read">' + m.read + '</div>' + figs(m);
+  if (m.board){
+    h += '<div class="row spread"><h3>The drawing, top to bottom</h3><button class="btn" data-act="hideboard">' + (V.hideBoard ? "Show labels" : "Test me: hide labels") + '</button></div><div class="stack">' +
+      '<div class="box top' + (V.hideBoard ? " hide" : "") + '"><span class="n">+</span><span class="nm">Golden path</span><span class="ds">A ready template. A governed agent in a day.</span></div>';
+    BOARD.forEach(function(b){ h += '<div class="box hue' + (V.hideBoard ? " hide" : "") + '" style="--h:' + b[4] + '"><span class="n">' + b[3] + '</span><span class="nm">' + b[0] + '. ' + b[1] + '</span><span class="ds">' + b[2] + '</span></div>'; });
+    h += '</div>';
+  }
+  h += '<div class="row"><button class="btn primary" data-act="tab" data-id="cards">Start the cards</button></div>';
+  return h;
+}
+
+function cardView(m){
+  if (!V.queue.length){
+    return '<div class="done-msg"><span class="party">🎉</span><h2>Module done</h2><p>You know all ' + m.cards.length + ' cards.</p><div class="row">' +
+      '<button class="btn" data-act="again-all">Go through them again</button>' + (m.quiz ? '<button class="btn" data-act="tab" data-id="quiz">Take the quiz</button>' : '') +
+      '<button class="btn primary" data-act="next-mod">Next module</button></div></div>';
+  }
+  var c = m.cards[V.queue[0]];
+  var h = '<div class="count"><span class="l">Still learning ' + V.queue.length + '</span><span class="m">' + (V.streak > 1 ? '🔥 ' + V.streak + ' in a row' : (V.review ? 'Review round' : '')) + '</span><span class="k">Know ' + kn(m).length + '</span></div>' +
+    '<button class="card qz' + (V.flipped ? ' flipped' : '') + '" data-act="flip" id="card">' +
+    (V.flipped ? '<span class="side">' + c[0] + '</span><span class="back">' + c[1] + '</span>'
+               : '<span class="side">Say it out loud, then tap to flip</span><span class="pic">' + icon(m, V.queue[0]) + '</span><span class="front">' + c[0] + '</span>') + '</button>';
+  h += '<div class="row center actions"><button class="rnd miss" data-act="miss" aria-label="Still learning" title="Still learning">✕</button>' +
+    '<button class="btn" data-act="flip">Flip</button>' +
+    '<button class="rnd got" data-act="got" aria-label="Know it" title="Know it">✓</button></div>';
+  h += '<p class="meta keys">Keys: Space flips, left arrow is still learning, right arrow is know it.</p>';
+  return h;
+}
+
+function startQuiz(){
+  var m = V.mod, n = Math.min(10, m.cards.length), order = shuffle(m.cards.map(function(_, i){ return i; })).slice(0, n);
+  V.quiz = {order:order, i:0, score:0, picked:null, opts:null};
+  buildOpts();
+}
+function buildOpts(){
+  var m = V.mod, q = V.quiz, ans = q.order[q.i];
+  var others = shuffle(m.cards.map(function(_, i){ return i; }).filter(function(i){ return i !== ans; })).slice(0, 3);
+  q.opts = shuffle(others.concat([ans])); q.picked = null;
+}
+function quizView(m){
+  if (!V.quiz) startQuiz();
+  var q = V.quiz;
+  if (q.i >= q.order.length){
+    var best = S.best[m.id] || 0;
+    return '<div class="done-msg"><h2>' + q.score + ' of ' + q.order.length + '</h2><p>Best so far: ' + Math.max(best, q.score) + ' of ' + q.order.length + '.</p><div class="row">' +
+      '<button class="btn" data-act="requiz">Quiz again</button><button class="btn primary" data-act="home">All modules</button></div></div>';
+  }
+  var ans = q.order[q.i];
+  var h = '<div class="meta">Question ' + (q.i + 1) + ' of ' + q.order.length + ', score ' + q.score + '</div>' +
+    '<div class="card" style="min-height:0;cursor:default"><span class="eyebrow">Which one is it?</span><span class="front">' + m.cards[ans][0] + '</span></div><div class="opts">';
+  q.opts.forEach(function(o){
+    var cls = "";
+    if (q.picked !== null){ if (o === ans) cls = " right"; else if (o === q.picked) cls = " wrong"; }
+    h += '<button class="opt' + cls + '" data-act="pick" data-id="' + o + '"' + (q.picked !== null ? " disabled" : "") + '>' + m.cards[o][1] + '</button>';
+  });
+  h += '</div>';
+  if (q.picked !== null) h += '<div class="row"><button class="btn primary" data-act="qnext">Next</button></div>';
+  return h;
+}
+
+// ---------- actions ----------
+function mark(got){
+  var m = V.mod, i = V.queue.shift();
+  if (got){ V.streak = (V.streak || 0) + 1; if (!S.known[m.id]) S.known[m.id] = []; if (S.known[m.id].indexOf(i) < 0) S.known[m.id].push(i); save(); }
+  else { V.streak = 0; V.queue.push(i); }
+  V.flipped = false; render();
+}
+function act(a, id){
+  var m = V.mod;
+  if (a === "open") return openMod(id);
+  if (a === "home"){ V.mod = null; home(); window.scrollTo(0, 0); return; }
+  if (a === "reset"){ S = {known:{}, best:{}}; save(); return home(); }
+  if (a === "tab"){ V.tab = id; if (id === "cards") startCards(); if (id === "quiz") V.quiz = null; return render(); }
+  if (a === "hideboard"){ V.hideBoard = !V.hideBoard; return render(); }
+  if (a === "flip"){ V.flipped = !V.flipped; return render(); }
+  if (a === "got") return mark(true);
+  if (a === "miss") return mark(false);
+  if (a === "again-all"){ S.known[m.id] = []; save(); startCards(); return render(); }
+  if (a === "next-mod"){ var ix = M.indexOf(m); if (ix + 1 < M.length) return openMod(M[ix + 1].id); V.mod = null; return home(); }
+  if (a === "requiz"){ V.quiz = null; return render(); }
+  if (a === "pick"){ var q = V.quiz; q.picked = Number(id); if (q.picked === q.order[q.i]) q.score++; return render(); }
+  if (a === "qnext"){ var q2 = V.quiz; q2.i++; if (q2.i >= q2.order.length){ if ((S.best[m.id] || 0) < q2.score){ S.best[m.id] = q2.score; save(); } } else buildOpts(); return render(); }
+}
+app.addEventListener("click", function(e){
+  var t = e.target.closest("[data-act]"); if (!t) return;
+  act(t.getAttribute("data-act"), t.getAttribute("data-id"));
+});
+document.addEventListener("keydown", function(e){
+  if (!V.mod || V.tab !== "cards" || !V.queue.length) return;
+  if (e.key === " " || e.key === "Enter"){ if (e.target.closest("button") && e.target.id !== "card") return; e.preventDefault(); act("flip"); }
+  else if (e.key === "1" || e.key === "ArrowLeft") act("miss");
+  else if (e.key === "2" || e.key === "ArrowRight") act("got");
+});
+// phone: swipe the card right for "know it", left for "still learning"
+var tx = null;
+app.addEventListener("touchstart", function(e){ var c = e.target.closest("#card"); tx = c ? e.touches[0].clientX : null; }, {passive:true});
+app.addEventListener("touchend", function(e){
+  if (tx === null) return;
+  var dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 70){ e.preventDefault(); act(dx > 0 ? "got" : "miss"); }
+});
+home();
+</script>
+
+</body>
+</html>
