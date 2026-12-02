@@ -190,16 +190,16 @@ var M = [
  ["What do you say when you do not know something?","'I haven't used that in production. Here is what I know about it, and here is how I would learn it.' One sentence, then bridge to identity or security."],
  ["What is their stack?","Microsoft first: Azure, Entra, Fabric, Copilot, Copilot Studio, Foundry. Plus SAP, Salesforce and Workday. Models from OpenAI and Anthropic."]
  ]},
-{id:"board", s:0, min:15, title:"The whiteboard: seven boxes", desc:"The one drawing that answers half their questions. Learn it cold.", quiz:true, board:true,
- read:"<p>Ask for the whiteboard in Panel 1. Draw seven boxes from the bottom up. Each later answer can point back to a box.</p><p class='say'>The model changes every six months. The identity, the gateway and the logs stay.</p><p>On top sits the <b>golden path</b>: a ready template so a team launches a governed agent in a day. People go around governance when it is slow, so make the safe way the fast way.</p>",
+{id:"board", s:0, min:15, title:"The whiteboard: four boxes", desc:"The one drawing that answers half their questions. Learn it cold.", quiz:true, board:true,
+ read:"<p>Ask for the whiteboard in Panel 1. Draw four boxes from the bottom up. Each later answer can point back to a box.</p><p><b>Remember it as four questions:</b> Who is the agent? What does it know? What can it do? Who is watching?</p><p class='say'>The model changes every six months. The identity, the gateway and the logs stay.</p><p>On top sits the <b>golden path</b>: a ready template so a team launches a governed agent in a day. People go around governance when it is slow, so make the safe way the fast way.</p>",
  cards:[
- ["Box 1: Identity","Every agent has its own identity with the least access. Acting for a person, it carries that person's permissions. Microsoft piece: Entra ID."],
- ["Box 2: Data","Data stays in one governed place with row and column rules and labels. Agents read through it, not around it. Microsoft piece: Fabric, OneLake, Purview."],
- ["Box 3: Tool gateway and registry","One front door for every tool an agent can call. Only approved, versioned tools with an owner are listed. Microsoft piece: API Management and API Center."],
- ["Box 4: Model gateway","One door to all models. It routes by cost and sensitivity, caps tokens and caches. Microsoft piece: API Management in front of Foundry, Azure OpenAI and Claude."],
- ["Box 5: Guardrails","Filters for prompt injection and for data leaving, plus a person approving risky actions. Microsoft piece: AI Content Safety and Purview DLP."],
- ["Box 6: Monitoring and tests","Every agent is logged and scored. A change that makes answers worse is blocked. Cost is tracked per agent. Microsoft piece: Application Insights and Log Analytics."],
- ["Box 7: Inventory","One list of every agent in the company, its owner and what it can touch. Microsoft piece: Agent 365."],
+ ["Box 1: Identity. Who is the agent?","Every agent has its own identity with the least access. Acting for a person, it carries that person's permissions. Microsoft piece: Entra ID."],
+ ["Box 2: Data. What does it know?","Data stays in one governed place with row and column rules and labels. Agents read through it, not around it. Microsoft piece: Fabric, OneLake, Purview."],
+ ["Box 3: Gateway. What can it do?","One front door for everything the agent calls: tools and models. Only approved tools are listed. Limits and safety filters live here. Microsoft piece: API Management."],
+ ["Box 4: Oversight. Who is watching?","One list of every agent and its owner. Every agent is logged, tested and has a cost. Microsoft piece: Agent 365 and Application Insights."],
+ ["What sits inside the gateway box?","Three things at one door. Tools: an approved list with owners. Models: routing, token limits, caching. Guardrails: injection and data-leaving filters, and a person approving risky actions."],
+ ["API Management and AI gateway: two tools or one?","One. The AI gateway is API Management with AI rules added: token limits, cost logs, safety checks. Use the same door for model calls and tool calls."],
+ ["MCP or API for an agent to reach an application?","Both. The application already has an API. MCP wraps it so any agent can reuse it. Put it behind the gateway. For one fixed step, a direct API call is fine."],
  ["The golden path","A ready template with sign-in, logging and tests already done, so a team launches a governed agent in a day."],
  ["Leak: Copilot shows a user an old overshared folder","Fix: clean up permissions and label the data before rollout. Copilot shows whatever the user can already open."],
  ["Leak: a tool runs with one powerful shared key","Fix: an identity per agent, least access, and keys kept in Key Vault."],
@@ -374,7 +374,7 @@ var M = [
  ["Mick: How does an agent get to Fabric data safely?","Through a Fabric data agent or a governed API, listed as a tool in the gateway. It uses the user's identity, so row-level security still applies. It reads the semantic model, the same numbers as the Power BI report."],
  ["Mick: What about data quality?","'An agent makes bad data louder. I would point it only at gold-layer data your team already trusts, and say so in the answer.'"],
  ["Mick: Have you worked with Fabric?","'Not in production. I know the model: one lake, bronze, silver and gold, semantic models on top. You own that. My job is making sure agents respect it.'"],
- ["Anyone: Draw how you would build it.","Go to the whiteboard. Seven boxes from the bottom: identity, data, tool gateway, model gateway, guardrails, monitoring, inventory. Golden path on top."]
+ ["Anyone: Draw how you would build it.","Go to the whiteboard. Four boxes from the bottom: identity, data, gateway, oversight. Who it is, what it knows, what it can do, who is watching. Golden path on top."]
  ]},
 {id:"p2", s:1, min:20, title:"Panel 2: likely questions", desc:"Colella and Jon Gestine. Vision, judgment, fit and pay.", quiz:false,
  read:"<p>Colella talks a lot. Let him. Agree, then add one concrete point. Jon Gestine is senior: keep answers about business results and risk, not tools.</p><p>You never answered 'why Monster' last time. It will come again.</p>",
@@ -413,7 +413,7 @@ var M = [
  read:"<p>You are right that being liked matters most at this stage. They already think you can do the job, or you would not be in the building.</p><ul><li>Use their names.</li><li>Be curious about their work. Ask one real question in each panel.</li><li>Short answers. A long answer sounds unsure.</li><li>Say 'I don't know' once, calmly, when it is true. It builds trust.</li></ul>",
  cards:[
  ["How long should an answer be?","Answer in the first sentence. One example. Stop. About 30 to 45 seconds."],
- ["You lose the thread mid-answer. What do you do?","'Let me draw it.' Go to the seven boxes and point."],
+ ["You lose the thread mid-answer. What do you do?","'Let me draw it.' Go to the four boxes and point."],
  ["They ask about something you have never used.","'I haven't used that in production. Here is what I know, and here is how I would learn it.' Then bridge to identity or security."],
  ["Someone disagrees with your design.","'That's a fair point. What have you seen work here?' Listen, then adjust. Do not defend."],
  ["Colella talks for five minutes.","Let him. Nod. Then add one concrete point that agrees with him."],
@@ -425,19 +425,16 @@ var M = [
  ]}
 ];
 var BOARD = [
- ["7","Inventory","One list of every agent, its owner and what it can touch.","📋",300],
- ["6","Monitoring and tests","Every agent logged and scored. Cost per agent.","📈",265],
- ["5","Guardrails","Injection and data-leaving filters. Human approval.","🛡️",350],
- ["4","Model gateway","One door to all models. Routing, limits, caching.","🧠",25],
- ["3","Tool gateway and registry","One door to every tool. Approved, versioned, owned.","🧰",45],
- ["2","Data","One governed place. Row and column rules, labels.","🗄️",150],
- ["1","Identity","An identity per agent. Least access. User's permissions.","🪪",205]
+ ["4","Oversight","Who is watching? One list of agents and owners. Logs, tests, cost.","📈",265],
+ ["3","Gateway","What can it do? One door to tools and models. Limits and safety filters.","🚪",45],
+ ["2","Data","What does it know? One governed place. Row and column rules, labels.","🗄️",150],
+ ["1","Identity","Who is it? An identity per agent. Least access. User's permissions.","🪪",205]
 ];
 // picture and colour per module; ic = one picture per card, in card order
 var META = {
  people:{h:210,em:"🧑‍🤝‍🧑",ic:"🎯 🏗️ 💻 📊 👔 🛎️ 📍 🚗 🎒 📞 🗓️ ⏱️"},
  job:{h:235,em:"🎯",ic:"🚪 😟 🚫 👥 ❓ 🪪 🛣️ ✋ ✅ 💚 🤷 🧱"},
- board:{h:265,em:"🧱",ic:"🪪 🗄️ 🧰 🧠 🛡️ 📈 📋 ✨ 📂 🔑 💉 👻 📤"},
+ board:{h:265,em:"🧱",ic:"🪪 🗄️ 🚪 📈 🧰 🧠 🔌 ✨ 📂 🔑 💉 👻 📤"},
  acro:{h:25,em:"🔤",ic:"🧠 🎨 🔎 🔌 🤝 🚪 🌐 ✋ 🎫 🔐 🎭 📏 🚧 🧍 ⚖️ 📜 🧭 🏅 🕷️ 🚦 🎟️ ⏲️ 📄 🔁 📝 🏛️ ⚙️ 🔍 🏢 ☁️ 🚚 📊 🐣 🎮 🧪 💰"},
  agents:{h:190,em:"🤖",ic:"🤖 🧩 🪟 💬 🌫️ ⚓ 🔧 🔌 🎼 👯 💾 🧾 🛡️ 🌡️ 🎓 🧵 🧱 🏭"},
  rag:{h:45,em:"🔎",ic:"🔎 🕵️ ✂️ 🔢 🧲 🔀 🥇 🗃️ 🔗 ⚖️ 💧"},
