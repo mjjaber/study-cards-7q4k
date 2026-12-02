@@ -159,18 +159,18 @@ button{font:inherit}
 // ---------- content ----------
 var M = [
 {id:"people", s:0, min:5, title:"The five people and the day", desc:"Names, titles, what each one cares about, where to go.", quiz:false,
- read:"<p>It is <b>two 45-minute panels</b>, not one long sitting. Five people in total.</p><ul><li><b>3:00 to 3:45, Panel 1:</b> J. Strait, E. Parsons, M. Gram. They test whether you can build it and whether they can work with you.</li><li><b>4:00 to 4:45, Panel 2:</b> M. Colella and J. Gestine. They test vision, judgment, fit and pay.</li></ul><p>Say each name out loud twice. Using a name in the room makes people like you.</p>",
+ read:"<p>It is <b>two 45-minute panels</b>, not one long sitting. Five people in total.</p><ul><li><b>3:00 to 3:45, Panel 1:</b> John Strait, Eric Parsons, Mick Gram. They test whether you can build it and whether they can work with you.</li><li><b>4:00 to 4:45, Panel 2:</b> Michael Colella and Jon Gestine. They test vision, judgment, fit and pay.</li></ul><p>Say each name out loud twice. Using a name in the room makes people like you.</p>",
  cards:[
- ["Who is the hiring manager?","M. Colella, Senior Director, AI Innovation. You met him on Nov 18 and he liked you. He is in Panel 2."],
- ["J. Strait","Sr VP, IT Global Infrastructure. Panel 1. Cares about Azure, network, identity, security and cost. The traditional architecture team sits under him."],
- ["E. Parsons","VP, Software Engineering. Panel 1. Cares about code quality, CI/CD, APIs and how you work with his developers."],
- ["M. Gram","Sr Director, Data Analytics. Panel 1. Cares about Fabric, Power BI, data quality and who can see which numbers."],
- ["J. Gestine","Sr VP, Application Development, Data and Analytics. Panel 2. Likely Colella's boss. Owns the SAP, Salesforce and Workday apps and the data teams."],
- ["What do you say at the Security Desk?","Ring the bell. 'I'm here for an interview with M. Colella, Senior Director AI Innovation.' Show photo ID."],
+ ["Who is the hiring manager?","Michael Colella, Senior Director, AI Innovation. You met him on Nov 18 and he liked you. He is in Panel 2."],
+ ["John Strait","Sr VP, IT Global Infrastructure. Panel 1. Cares about Azure, network, identity, security and cost. The traditional architecture team sits under him."],
+ ["Eric Parsons","VP, Software Engineering. Panel 1. Cares about code quality, CI/CD, APIs and how you work with his developers."],
+ ["Mick Gram","Sr Director, Data Analytics. Panel 1. Cares about Fabric, Power BI, data quality and who can see which numbers."],
+ ["Jon Gestine","Sr VP, Application Development, Data and Analytics. Panel 2. Likely Colella's boss. Owns the SAP, Salesforce and Workday apps and the data teams."],
+ ["What do you say at the Security Desk?","Ring the bell. 'I'm here for an interview with Michael Colella, Senior Director AI Innovation.' Show photo ID."],
  ["Address and parking","1 Monster Way, Corona, CA 92879. Enter by the main gate. Park in a visitor spot. More visitor parking is across the street at HQ2."],
  ["When do you leave home?","Leave Murrieta by 1:45 PM. Be parked by 2:40. The interview starts at 3:00."],
  ["What do you bring?","Photo ID, six printed resumes, a notebook and a pen."],
- ["Who is the recruiter?","N. Parhar. Call her if you are late or lost. Her number is in the invitation email."],
+ ["Who is the recruiter?","Nichal Parhar. Call her if you are late or lost. Her number is in the invitation email."],
  ["What are the office days?","In the office Tuesday to Thursday in Corona. Remote Monday and Friday. You already said this works."],
  ["How long is each panel, and is there a break?","45 minutes each. A 15-minute break from 3:45 to 4:00. Use it for water and one look at your notebook."]
  ]},
@@ -284,7 +284,7 @@ var M = [
  ["RAG or fine-tuning?","RAG almost always: it stays current and respects permissions. Fine-tuning is for tone or one narrow repeated task."],
  ["Why can RAG leak data?","If the search index ignores permissions, a user gets answers from documents they should not see. The index must trim results by the user's access."]
  ]},
-{id:"sec", s:1, min:20, title:"Security and identity", desc:"Your strongest ground. J. Strait and the posting both go here.", quiz:true,
+{id:"sec", s:1, min:20, title:"Security and identity", desc:"Your strongest ground. John Strait and the posting both go here.", quiz:true,
  read:"<p>This is where you are stronger than most AI people. Slow down and be exact.</p><p><b>Three risks to name from the OWASP list:</b> prompt injection, sensitive data disclosure, excessive agency.</p><p class='say'>Three layers: it can only reach approved tools, it has the least access, and a person approves anything that writes or sends.</p>",
  cards:[
  ["Prompt injection","Hidden text in a document, email or web page tells the agent to do something bad."],
@@ -308,7 +308,7 @@ var M = [
  ["Shadow AI","AI tools and agents that people use or build without approval."],
  ["How do you stop an agent doing something harmful?","Three layers: it can only reach approved tools, it has the least access, and a person approves anything that writes or sends."]
  ]},
-{id:"data", s:1, min:10, title:"Data and Fabric", desc:"M. Gram's world. Know the words; do not claim depth.", quiz:true,
+{id:"data", s:1, min:10, title:"Data and Fabric", desc:"Mick Gram's world. Know the words; do not claim depth.", quiz:true,
  read:"<p>Your honest line: <b>'I have not run Fabric in production. I know the model: one lake, bronze, silver and gold layers, semantic models on top. You own that. My job is making sure agents respect it.'</b></p><p>The safe rule for any number question: an agent reads the approved semantic model, shows its source, and a person signs off anything that goes into a filing.</p>",
  cards:[
  ["Microsoft Fabric","Microsoft's data platform. Storage, pipelines, warehouse and Power BI in one product."],
@@ -323,7 +323,7 @@ var M = [
  ["How do you stop an agent giving the board a wrong number?","It reads only the approved semantic model, shows the source and date, and a person signs off anything for a filing. An agent can draft a number. It does not publish one."],
  ["Time-series forecasting","Using past values to predict the next ones: trend, season and events such as promotions. You test it by holding back recent months and checking the error."]
  ]},
-{id:"integ", s:1, min:10, title:"Integration and vendors", desc:"J. Gestine's world: how agents reach SAP, Salesforce and Workday.", quiz:true,
+{id:"integ", s:1, min:10, title:"Integration and vendors", desc:"Jon Gestine's world: how agents reach SAP, Salesforce and Workday.", quiz:true,
  read:"<p>Your honest line: <b>'I work at the API level. I have not run MuleSoft, Workato or SAP BTP in production. Those platforms wrap the same APIs, and I would learn them from their API and permission model.'</b></p><p>Build or buy? Buy when the vendor's agent lives inside its own system. Build when the work crosses systems. Either way it goes through the gateway.</p>",
  cards:[
  ["GraphQL","An API style where the caller asks for exactly the fields it wants, in one request."],
@@ -359,25 +359,25 @@ var M = [
 {id:"p1", s:1, min:20, title:"Panel 1: likely questions", desc:"Infrastructure, software and data. Say each answer out loud before you flip.", quiz:false,
  read:"<p>Say the answer <b>out loud</b> before you flip the card. Answer in the first sentence, give one example, then stop.</p><p>These three want to know: can he build it, and will he respect what we already run?</p>",
  cards:[
- ["Strait: Where does this run, and how is it secured on our network?","In Azure, in your landing zone. Private endpoints so nothing is on the public internet, managed identities so there are no stored passwords, secrets in Key Vault, Conditional Access on who can reach it."],
- ["Strait: How does an agent get its identity?","Each agent is registered in Entra with its own identity. For its own work it uses a managed identity. Acting for a user, it carries that user's token, so it never sees more than that person can."],
- ["Strait: How do you stop it running up a bill?","Token limits per team at the gateway, small models by default, caching, and a cost report per agent. Reserved capacity only once usage is steady."],
- ["Strait: How does this fit with my architecture team?","'I follow your standards for network, identity and naming. I add the AI patterns on top and bring them to your review. I do not build a second architecture.'"],
- ["Strait: Do you use infrastructure as code?","Yes. Terraform for the gateway, identities and monitoring, through Azure DevOps pipelines. Story: bringing a hand-built environment under Terraform in small steps."],
- ["Strait: What happens when the model service is down?","The gateway fails over to a second region or a second model. If neither works, the agent says it cannot answer. It never guesses."],
- ["Parsons: How would you build an MCP server?","A small service that lists its tools, each with a name, a clear description and defined inputs. The agent picks one, my code runs it. I keep each tool narrow: 'get order status', not 'run any query'."],
- ["Parsons: How do you test something that answers differently each time?","A fixed set of real questions with expected results, run on every change. I score the answer, safety and whether it called the right tool. A drop blocks the release. My own suite is about 80 saved cases."],
- ["Parsons: How do you version prompts?","Prompts are data, not code. Every change is saved with a hash, each output is stamped with the version that made it, and any version can be restored."],
- ["Parsons: What languages do you write?","Python daily, plus PowerShell. 'I design, write the rules, review and test. AI coding agents write much of the code, and I read every change.' Do not claim TypeScript or C# depth."],
- ["Parsons: How would you work with my developers?","'With templates and an early review, not a gate at the end. I give them a starter repo with sign-in, logging and tests already done. Then review is quick.'"],
- ["Parsons: LangChain or Semantic Kernel?","'My systems call the model and tools directly, which keeps them simple. In a Microsoft shop I would standardise on Semantic Kernel or the Foundry agent service, so the team has one way.'"],
- ["Gram: How does an agent get to Fabric data safely?","Through a Fabric data agent or a governed API, listed as a tool in the gateway. It uses the user's identity, so row-level security still applies. It reads the semantic model, the same numbers as the Power BI report."],
- ["Gram: What about data quality?","'An agent makes bad data louder. I would point it only at gold-layer data your team already trusts, and say so in the answer.'"],
- ["Gram: Have you worked with Fabric?","'Not in production. I know the model: one lake, bronze, silver and gold, semantic models on top. You own that. My job is making sure agents respect it.'"],
+ ["John: Where does this run, and how is it secured on our network?","In Azure, in your landing zone. Private endpoints so nothing is on the public internet, managed identities so there are no stored passwords, secrets in Key Vault, Conditional Access on who can reach it."],
+ ["John: How does an agent get its identity?","Each agent is registered in Entra with its own identity. For its own work it uses a managed identity. Acting for a user, it carries that user's token, so it never sees more than that person can."],
+ ["John: How do you stop it running up a bill?","Token limits per team at the gateway, small models by default, caching, and a cost report per agent. Reserved capacity only once usage is steady."],
+ ["John: How does this fit with my architecture team?","'I follow your standards for network, identity and naming. I add the AI patterns on top and bring them to your review. I do not build a second architecture.'"],
+ ["John: Do you use infrastructure as code?","Yes. Terraform for the gateway, identities and monitoring, through Azure DevOps pipelines. Story: bringing a hand-built environment under Terraform in small steps."],
+ ["John: What happens when the model service is down?","The gateway fails over to a second region or a second model. If neither works, the agent says it cannot answer. It never guesses."],
+ ["Eric: How would you build an MCP server?","A small service that lists its tools, each with a name, a clear description and defined inputs. The agent picks one, my code runs it. I keep each tool narrow: 'get order status', not 'run any query'."],
+ ["Eric: How do you test something that answers differently each time?","A fixed set of real questions with expected results, run on every change. I score the answer, safety and whether it called the right tool. A drop blocks the release. My own suite is about 80 saved cases."],
+ ["Eric: How do you version prompts?","Prompts are data, not code. Every change is saved with a hash, each output is stamped with the version that made it, and any version can be restored."],
+ ["Eric: What languages do you write?","Python daily, plus PowerShell. 'I design, write the rules, review and test. AI coding agents write much of the code, and I read every change.' Do not claim TypeScript or C# depth."],
+ ["Eric: How would you work with my developers?","'With templates and an early review, not a gate at the end. I give them a starter repo with sign-in, logging and tests already done. Then review is quick.'"],
+ ["Eric: LangChain or Semantic Kernel?","'My systems call the model and tools directly, which keeps them simple. In a Microsoft shop I would standardise on Semantic Kernel or the Foundry agent service, so the team has one way.'"],
+ ["Mick: How does an agent get to Fabric data safely?","Through a Fabric data agent or a governed API, listed as a tool in the gateway. It uses the user's identity, so row-level security still applies. It reads the semantic model, the same numbers as the Power BI report."],
+ ["Mick: What about data quality?","'An agent makes bad data louder. I would point it only at gold-layer data your team already trusts, and say so in the answer.'"],
+ ["Mick: Have you worked with Fabric?","'Not in production. I know the model: one lake, bronze, silver and gold, semantic models on top. You own that. My job is making sure agents respect it.'"],
  ["Anyone: Draw how you would build it.","Go to the whiteboard. Seven boxes from the bottom: identity, data, tool gateway, model gateway, guardrails, monitoring, inventory. Golden path on top."]
  ]},
-{id:"p2", s:1, min:20, title:"Panel 2: likely questions", desc:"Colella and J. Gestine. Vision, judgment, fit and pay.", quiz:false,
- read:"<p>Colella talks a lot. Let him. Agree, then add one concrete point. J. Gestine is senior: keep answers about business results and risk, not tools.</p><p>You never answered 'why Monster' last time. It will come again.</p>",
+{id:"p2", s:1, min:20, title:"Panel 2: likely questions", desc:"Colella and Jon Gestine. Vision, judgment, fit and pay.", quiz:false,
+ read:"<p>Colella talks a lot. Let him. Agree, then add one concrete point. Jon Gestine is senior: keep answers about business results and risk, not tools.</p><p>You never answered 'why Monster' last time. It will come again.</p>",
  cards:[
  ["Why Monster? Why leave?","'I've had a good run at Nerdio. I'm looking to grow, and I want to do AI architecture full time. Building one governed AI layer for thousands of users, on Fabric and SAP, is what got my attention.' Nothing negative. Stop."],
  ["What would you do in your first 90 days?","Month 1: list every agent and tool already running, and meet each owner. Month 2: stand up the gateway and registry with two or three real tools. Month 3: one team live on the golden path as the example."],
@@ -453,8 +453,8 @@ var META = {
 // pictures for the Read tab: [title, caption, steps [picture, label], noArrows]
 var DIAG = {
  people:[
-  ["Panel 1, 3:00 PM","Can he build it, and can we work with him?",[["🏗️","J. Strait<br>Infrastructure"],["💻","E. Parsons<br>Software"],["📊","M. Gram<br>Data"]],true],
-  ["Panel 2, 4:00 PM","Vision, judgment, fit and pay.",[["🎯","M. Colella<br>AI, hiring manager"],["👔","J. Gestine<br>Apps and data"]],true]],
+  ["Panel 1, 3:00 PM","Can he build it, and can we work with him?",[["🏗️","John Strait<br>Infrastructure"],["💻","Eric Parsons<br>Software"],["📊","Mick Gram<br>Data"]],true],
+  ["Panel 2, 4:00 PM","Vision, judgment, fit and pay.",[["🎯","Michael Colella<br>AI, hiring manager"],["👔","Jon Gestine<br>Apps and data"]],true]],
  job:[
   ["Monster today","Every team builds its own way, and nobody sees them all.",[["🧑‍💻","Finance builds an agent"],["🧑‍🔬","Supply chain builds one"],["🧑‍💼","HR builds one"],["🙈","No one sees them all"]],true],
   ["What you build","Every agent goes through one door.",[["🤖","Any agent"],["🚪","One governed layer"],["🗄️","Company data and tools"]]]],
@@ -514,9 +514,9 @@ function home(){
     '<div class="bar"><i style="width:' + Math.round(100 * known / total) + '%"></i></div></div>';
   h += '<div class="facts">' +
     '<div><span>Where</span>1 Monster Way, Corona. Leave by 1:45 PM.</div>' +
-    '<div><span>Ask for</span>M. Colella, Sr Director, AI Innovation</div>' +
-    '<div><span>3:00 Panel 1</span>J. Strait, E. Parsons, M. Gram</div>' +
-    '<div><span>4:00 Panel 2</span>M. Colella, J. Gestine</div>' +
+    '<div><span>Ask for</span>Michael Colella, Sr Director, AI Innovation</div>' +
+    '<div><span>3:00 Panel 1</span>John Strait, Eric Parsons, Mick Gram</div>' +
+    '<div><span>4:00 Panel 2</span>Michael Colella, Jon Gestine</div>' +
     '<div><span>Bring</span>Photo ID, 6 resumes, notebook</div></div>';
   [0,1].forEach(function(s){
     var mods = M.filter(function(m){ return m.s === s; });
